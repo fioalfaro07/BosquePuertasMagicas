@@ -8,6 +8,7 @@ package controlador;
  *
  * @author fioal
  */
+import javax.swing.JOptionPane;
 import modelo.Capitulo;
 import modelo.LibroInteractivo;
 import modelo.Pregunta;
@@ -195,6 +196,21 @@ public class ControladorLibro {
         vista.repaint();
     }
 
+    private void mostrarInformacionCapitulo(Capitulo capitulo) {
+
+        JOptionPane.showMessageDialog(
+                vista,
+                "Capítulo " + capitulo.getNumero()
+                + ": " + capitulo.getTitulo()
+                + "\n\nObjetivo de aprendizaje:\n"
+                + capitulo.getObjetivo()
+                + "\n\nExplicación:\n"
+                + capitulo.getExplicacion(),
+                "Información del capítulo",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
     //este metodo hace que se vaya sumando las preguntas hasta llegar a la 15
     public void cargarPreguntaActual() {
 
@@ -205,6 +221,10 @@ public class ControladorLibro {
         Capitulo capitulo = libro.buscarCapitulo(
                 pregunta.getCapitulo()
         );
+
+        if (preguntaActual % 5 == 0) {
+            mostrarInformacionCapitulo(capitulo);
+        }
 
         panelActi.mostrarPregunta(
                 pregunta.getEnunciado(),
@@ -225,17 +245,22 @@ public class ControladorLibro {
     public void responderPregunta(int respuesta) {
 
         Pregunta pregunta = libro.getPreguntas().get(preguntaActual);
+
         libro.registrarRespuesta(preguntaActual, respuesta);
 
         boolean correcta = pregunta.verificarRespuesta(respuesta);
 
         if (correcta) {
-            panelActi.mostrarRetroalimentacion("¡Respuesta correcta!");
+            panelActi.mostrarRetroalimentacion(
+                    "<html>¡Respuesta correcta!<br>"
+                    + pregunta.getExplicacion() + "</html>"
+            );
         } else {
-            panelActi.mostrarRetroalimentacion("¡Respuesta incorrecta!");
-
+            panelActi.mostrarRetroalimentacion(
+                    "<html>¡Respuesta incorrecta!<br>"
+                    + pregunta.getExplicacion() + "</html>"
+            );
         }
-
     }
 
     public void siguientePregunta() {
