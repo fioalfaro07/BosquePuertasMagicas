@@ -5,10 +5,9 @@
 package main;
 
 import modelo.LibroInteractivo;
-
 import modelo.Pagina;
-
 import modelo.PaginaNarrativa;
+
 /**
  *
  * @author fioal
@@ -35,6 +34,3 @@ public class PruebaModelo {
 
     }
 }
-
-    
-

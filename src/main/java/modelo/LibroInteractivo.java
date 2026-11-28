@@ -173,6 +173,12 @@ public class LibroInteractivo {
         for (int i = 0; i < respuestasUsuario.length; i++) {
             respuestasUsuario[i] = -1;
         }
+
+        for (int i = 0; i < resultadosCapitulos.length; i++) {
+            for (int j = 0; j < resultadosCapitulos[i].length; j++) {
+                resultadosCapitulos[i][j] = 0;
+            }
+        }
     }
 
     public void cargarCapitulos() {
